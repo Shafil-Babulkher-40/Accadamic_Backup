@@ -1,0 +1,82 @@
+-- create database
+
+CREATE DATABASE `u1 - p4` ;
+USE `u1 - p4` ;
+
+-- 1. SCREEN Table
+CREATE TABLE SCREEN (
+    Screen_Id VARCHAR(10) PRIMARY KEY CHECK (Screen_Id LIKE 'S%'),
+    Location VARCHAR(5) CHECK (Location IN ('FF', 'SF', 'TF')),
+    Seating_Capacity INT NOT NULL
+);
+
+-- 2. MOVIE Table
+CREATE TABLE MOVIE (
+    Movie_Id INT PRIMARY KEY,
+    Movie_Name VARCHAR(100) NOT NULL,
+    Date_Of_Release DATE NOT NULL
+);
+
+-- 3. CURRENT Table
+CREATE TABLE CURRENT (
+    Screen_Id VARCHAR(10),
+    Movie_Id INT,
+    Date_Of_Arrival DATE NOT NULL,
+    Date_Of_Closure DATE NOT NULL,
+    PRIMARY KEY (Screen_Id, Movie_Id),
+    FOREIGN KEY (Screen_Id) REFERENCES SCREEN(Screen_Id),
+    FOREIGN KEY (Movie_Id) REFERENCES MOVIE(Movie_Id),
+    CONSTRAINT chk_dates CHECK (Date_Of_Arrival < Date_Of_Closure)
+);
+
+-- SCREEN DATA
+INSERT INTO SCREEN VALUES ('S1', 'FF', 250);
+INSERT INTO SCREEN VALUES ('S2', 'SF', 200);
+INSERT INTO SCREEN VALUES ('S3', 'TF', 150);
+INSERT INTO SCREEN VALUES ('S4', 'FF', 300);
+INSERT INTO SCREEN VALUES ('S7', 'FF', 280);
+INSERT INTO SCREEN VALUES ('S8', 'TF', 120);
+INSERT INTO SCREEN VALUES ('S9', 'SF', 190);
+
+-- MOVIE DATA
+INSERT INTO MOVIE VALUES (101, '3 Idiots', '2009-12-25');
+INSERT INTO MOVIE VALUES (102, 'Zindagi Na Milegi Dobara', '2011-07-15');
+INSERT INTO MOVIE VALUES (103, 'Rockstar', '2011-11-11');
+INSERT INTO MOVIE VALUES (104, 'The Dirty Picture', '2011-12-02');
+INSERT INTO MOVIE VALUES (107, 'Chennai Express', '2013-08-08');
+INSERT INTO MOVIE VALUES (108, 'Queen', '2014-03-07');
+INSERT INTO MOVIE VALUES (109, 'PK', '2014-12-19');
+INSERT INTO MOVIE VALUES (110, 'Bajrangi Bhaijaan', '2015-07-17');
+
+-- CURRENT DATA 
+
+INSERT INTO CURRENT VALUES ('S4', 101, '2010-01-01', '2010-06-30');
+INSERT INTO CURRENT VALUES ('S4', 102, '2011-08-01', '2011-08-31');
+INSERT INTO CURRENT VALUES ('S2', 103, '2011-11-15','2011-12-24');
+INSERT INTO CURRENT VALUES ('S1', 104, '2011-12-05','2012-01-10');
+INSERT INTO CURRENT VALUES ('S7', 107, '2013-08-10', '2013-09-20');
+INSERT INTO CURRENT VALUES ('S1', 108, '2014-03-10', '2014-05-05');
+INSERT INTO CURRENT VALUES ('S4', 109, '2014-12-20', '2015-02-15');
+INSERT INTO CURRENT VALUES ('S8', 109, '2015-01-01', '2015-01-30');
+INSERT INTO CURRENT VALUES ('S9', 110, '2015-07-20', '2015-09-10');
+ 
+-- Query 1: Extract the name of the movie which has run the longest in the multiplex so far.
+
+SELECT MOVIE.Movie_Name 
+FROM MOVIE, CURRENT 
+WHERE MOVIE.Movie_Id = CURRENT.Movie_Id 
+ORDER BY (CURRENT.Date_Of_Closure - CURRENT.Date_Of_Arrival) DESC 
+LIMIT 1;
+
+-- Query 2: Find the average duration of a movie on screen number ‘S4’
+
+SELECT AVG(c.Date_Of_Closure - c.Date_Of_Arrival) AS Avg_Duration_Days
+FROM CURRENT c
+WHERE c.Screen_Id = 'S4';
+
+-- Query 3: Get the details of the movie that closed on date 24-December-2011.
+
+SELECT MOVIE.*, CURRENT.Date_Of_Closure
+FROM MOVIE, CURRENT
+WHERE MOVIE.Movie_Id = CURRENT.Movie_Id
+  AND CURRENT.Date_Of_Closure = '2011-12-24';
