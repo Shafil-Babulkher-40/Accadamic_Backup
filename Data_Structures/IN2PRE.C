@@ -20,7 +20,7 @@ void main()
 	printf("\n Enter Your Infix Expression (it should be ending with '#')=");
 	scanf("%s", s);
 
-	printf("Your PreFix Expression is = ");
+	printf("Your PreFix Expression Is = ");
 	InfixToPrefix(s, &top);
 
 	getch();
@@ -35,7 +35,7 @@ void push(int *t, char s[], char ch)
 	}
 	else
 	{
-		printf("\n Stack is over flow \n");
+		printf("\n Stack Is Overflow \n");
 	}
 }
 

@@ -1,227 +1,287 @@
 import java.util.Scanner;
 
-class Matrix
+class Matrix 
 {
-    private double[][] arr ;
-    private int rows, columns ;
+    private double[][] a;
+    private int rows;
+    private int columns;
 
-    // Default Constructor
-    Matrix()
+    // Constructor
+    Matrix(int rows, int columns) 
     {
-        this.rows = 2 ;
-        this.columns = 2 ;
-
-        this.arr = new double[rows][columns];
+        this.rows = rows;
+        this.columns = columns;
+        a = new double[rows][columns];
     }
 
-    // Constructor 1
-    Matrix(int x, int y)
+    // Constructor using array
+    Matrix(double[][] a) 
     {
-        this.rows = x ;
-        this.columns = y ;
+        this.rows = a.length;
+        this.columns = a[0].length;
+        this.a = new double[rows][columns];
 
-        this.arr = new double[rows][columns];
-    }
-
-    public int getRow()
-    {
-        return this.rows ;
-    }
-
-    public int getCol()
-    {
-        return this.columns ;
-    }
-
-    // 1. public matrix transpose
-    public void Matrix_transpose()
-    {
-
-    }
-
-    // 2. public matrix addtion(matrix m1)
-    public void Matrix_Addition(double[][] mtr)
-    {
         for (int i = 0; i < rows; i++)
-		{
-			for (int j = 0; j < columns; j++)
-			{
-				arr[i][j] = mtr[i][j] + mtr[i][j];
-				System.out.print(" " + arr[i][j]);
-			}
-			System.out.println();
-		}
+        {
+            for (int j = 0; j < columns; j++) 
+            {
+                this.a[i][j] = a[i][j];
+            }
+        }
     }
 
-    // 3. public matrix addtion(matrix m1, matrix m2)
-    public void Matrix_Addition(double[][] arr1, double[][] arr2)
+    // Transpose
+    public Matrix transpose() 
     {
-        for (int i = 0; i < rows; i++)
-		{
-			for (int j = 0; j < columns; j++)
-			{
-				arr[i][j] = arr1[i][j] + arr2[i][j];
-				System.out.print(" " + arr[i][j]);
-			}
-			System.out.println();
-		}
+        Matrix result = new Matrix(columns, rows);
+
+        for (int i = 0; i < rows; i++) 
+        {
+            for (int j = 0; j < columns; j++)
+            {
+                result.a[j][i] = a[i][j];
+            }
+        }
+        return result;
     }
 
-    // 4. public matrix subtraction(matrix m1)
-    public void Matrix_Subtraction(double[][]  arr1)
+    // Addition (Single parameter)
+    public Matrix addition(Matrix m1) 
     {
-        for (int i = 0; i < rows; i++)
-		{
-			for (int j = 0; j < columns; j++)
-			{
-				arr[i][j] = arr1[i][j] - arr1[i][j];
-				System.out.print(" " + arr[i][j]);
-			}
-			System.out.println();
-		}
+        Matrix result = new Matrix(rows, columns);
+
+        for (int i = 0; i < rows; i++) 
+        {
+            for (int j = 0; j < columns; j++) 
+            {
+                result.a[i][j] = a[i][j] + m1.a[i][j];
+            }
+        }
+        return result;
     }
 
-    // 5. public matrix subtraction(matrix m1, matrix m2)
-    public void Matrix_Subtraction(double[][]  arr1, double[][]  arr2)
+    // Addition of two matrices (Two parameters)
+    public Matrix addition(Matrix m1, Matrix m2) 
     {
-        for (int i = 0; i < rows; i++)
-		{
-			for (int j = 0; j < columns; j++)
-			{
-				arr[i][j] = arr1[i][j] - arr2[i][j];
-				System.out.print(" " + arr[i][j]);
-			}
-			System.out.println();
-		}
+        Matrix result = new Matrix(m1.rows, m1.columns);
+
+        for (int i = 0; i < m1.rows; i++) 
+        {
+            for (int j = 0; j < m1.columns; j++) 
+            {
+                result.a[i][j] = m1.a[i][j] + m2.a[i][j];
+            }
+        }
+        return result;
     }
 
-    // 6. public matrix multiplication(matrix m1)
-    public void Matrix_Multiplication(double[][]  arr1)
+    // Subtraction (Single parameter)
+    public Matrix subtraction(Matrix m1) 
     {
-        for (int i = 0; i < rows; i++)
-		{
-			for (int j = 0; j < columns; j++)
-			{
-				arr[i][j] = 0;
-				for (int k = 0; k < columns; k++)
-				{
-					arr[i][j] += arr1[i][k] * arr1[k][j];
-				}
-				System.out.print(" " + arr[i][j]);
-			}
-			System.out.println();
-		}
+        Matrix result = new Matrix(rows, columns);
+
+        for (int i = 0; i < rows; i++) 
+        {
+            for (int j = 0; j < columns; j++) 
+            {
+                result.a[i][j] = a[i][j] - m1.a[i][j];
+            }
+        }
+        return result;
     }
 
-    // 7. public matrix multiplication(matrix m1, matrix m2)
-    public void Matrix_Multiplication(double[][]  arr1, double[][]  arr2)
+    // Subtraction of two matrices (Two parameters)
+    public Matrix subtraction(Matrix m1, Matrix m2) 
     {
-        for (int i = 0; i < rows; i++)
-		{
-			for (int j = 0; j < columns; j++)
-			{
-				arr[i][j] = 0;
-				for (int k = 0; k < columns; k++)
-				{
-					arr[i][j] += arr1[i][k] * arr2[k][j];
-				}
-				System.out.print(" " + arr[i][j]);
-			}
-			System.out.println();
-		}
+        Matrix result = new Matrix(m1.rows, m1.columns);
+
+        for (int i = 0; i < m1.rows; i++) 
+        {
+            for (int j = 0; j < m1.columns; j++) 
+            {
+                result.a[i][j] = m1.a[i][j] - m2.a[i][j];
+            }
+        }
+
+        return result;
     }
 
-    // 8.  public string toString()
-    //public  
-    
+    // Multiplication (Single parameter)
+    public Matrix multiplication(Matrix m1) 
+    {
+        Matrix result = new Matrix(rows, m1.columns);
+
+        for (int i = 0; i < rows; i++) 
+        {
+            for (int j = 0; j < m1.columns; j++) 
+            {
+                for (int k = 0; k < columns; k++) 
+                {
+                    result.a[i][j] = result.a[i][j] + a[i][k] * m1.a[k][j];
+                }
+            }
+        }
+
+        return result;
+    }
+
+    // Multiplication of two matrices (Two parameters)
+    public Matrix multiplication(Matrix m1, Matrix m2) 
+    {
+        Matrix result = new Matrix(m1.rows, m2.columns);
+
+        for (int i = 0; i < m1.rows; i++) 
+        {
+            for (int j = 0; j < m2.columns; j++) 
+            {
+                for (int k = 0; k < m1.columns; k++) 
+                {
+                    result.a[i][j] = result.a[i][j] + m1.a[i][k] * m2.a[k][j];
+                }
+            }
+        }
+        return result;
+    }
+
+    // Inverse - only for 2 x 2 matrix
+    public Matrix inverse() 
+    {
+        if (rows != 2 || columns != 2) 
+        {
+            System.out.println("   [!] Inverse is only available for 2x2 matrices.");
+            return null;
+        }
+        double determinant = (a[0][0] * a[1][1]) - (a[0][1] * a[1][0]);
+
+        if (determinant == 0) 
+        {
+            System.out.println("   [!] Determinant is zero; inverse does not exist.");
+            return null;
+        }
+
+        Matrix result = new Matrix(2, 2);
+        result.a[0][0] = a[1][1] / determinant;
+        result.a[0][1] = -a[0][1] / determinant;
+        result.a[1][0] = -a[1][0] / determinant;
+        result.a[1][1] = a[0][0] / determinant;
+
+        return result;
+    }
+
+    // Display matrix with clean column formatting
+    @Override
+    public String toString() 
+    {
+        String result = "";
+
+        for (int i = 0; i < rows; i++) 
+        {
+            for (int j = 0; j < columns; j++) 
+            {
+                result = result + a[i][j] + " ";
+            }
+            result = result + "\n";
+        }
+        return result;
+    }
 }
 
 class MatrixInverse
 {
     public static void main(String[] args) 
     {
-        Scanner sc = new Scanner(System.in);
-        Matrix mtrx = new Matrix();
+        Scanner scanner = new Scanner(System.in);
 
-        // System.out.println("\n Enter rows of matrix = ");
-        int rw = mtrx.getRow();
-        
-        // System.out.println("\n Enter columns of matrix = ");
-        int clm = mtrx.getCol();
+        System.out.println("\n === MATRIX OPERATIONS ===");
+        System.out.print("\n Enter Rows: ");
+        int rows = scanner.nextInt();
+        System.out.print("\n Enter Columns: ");
+        int columns = scanner.nextInt();
 
-        // mtrx.Matrix(rw, clm);
+        double[][] a = new double[rows][columns];
+        double[][] b = new double[rows][columns];
 
-        double[][] arr1, arr2 ;
-        arr1 = new double[rw][clm];
-        arr2 = new double[rw][clm];
+        // Matrix A
+        System.out.println("\n Enter Elements For Matrix A:");
+        for (int i = 0; i < rows; i++) 
+        {
+            for (int j = 0; j < columns; j++) 
+            {
+                System.out.printf("  A[%d][%d]: ", i, j);
+                a[i][j] = scanner.nextDouble();
+            }
+        }
 
-        System.out.println();
-		System.out.println(" ---Two Dimensional Array---");
-        System.out.println();
-		System.out.println(" Enter Elements For Matrix A :");
+        // Matrix B
+        System.out.println("\n Enter elements for Matrix B:");
 
-		for (int i = 0; i < rw; i++)
-		{
-			for (int j = 0; j < clm; j++)
-			{
-				System.out.print(" ");
-				arr1[i][j] = sc.nextInt();
-			}
-		}
+        for (int i = 0; i < rows; i++) 
+        {
+            for (int j = 0; j < columns; j++) 
+            {
+                System.out.printf("  B[%d][%d]: ", i, j);
+                b[i][j] = scanner.nextDouble();
+            }
+        }
 
-        System.out.println();
-		System.out.println(" Enter Elements For Matrix B:");
-        System.out.println();
+        // Create objects
+        Matrix A = new Matrix(a);
+        Matrix B = new Matrix(b);
+        Matrix C = new Matrix(rows, columns); 
 
-		for (int i = 0; i < rw; i++)
-		{
-			for (int j = 0; j < clm; j++)
-			{
-				System.out.print(" ");
-				arr2[i][j] = sc.nextInt();
-			}
-		}
+        // Display Inputs
+        System.out.println("\n --- INPUTS ---");
+        System.out.println("\n Matrix A:");
+        System.out.print(A);
 
-        System.out.println("\n Matrx 1 :");
-        for (int i = 0; i < rw; i++)
-		{
-			for (int j = 0; j < clm; j++)
-			{
-				System.out.print(" " + arr1[i][j]);
-			}
-            System.out.println();
-		}
+        System.out.println("\n Matrix B:");
+        System.out.print(B);
 
-        System.out.println("\n Matrx 2 :");
-        System.out.println();
+        // Operations
+        System.out.println("\n --- RESULTS ---");
 
-        for (int i = 0; i < rw; i++)
-		{
-			for (int j = 0; j < clm; j++)
-			{
-				System.out.print(" " + arr2[i][j]);
-			}
-            System.out.println();
-		}
+        System.out.println("\n A + B (Single-parameter method):");
+        System.out.println(A.addition(B));
 
-        System.out.println(" Addition Of Matrix (with only one matrix):");
-        mtrx.Matrix_Addition(arr1) ;
+        System.out.println("\n A + B (Two-parameter method):");
+        System.out.println(C.addition(A, B));
 
-        System.out.println(" Addition Of Matrix (with both matrix):");
-        mtrx.Matrix_Addition(arr1, arr2) ;
+        System.out.println("\n A - B (Single-parameter method):");
+        System.out.print(A.subtraction(B));
 
-        System.out.println(" Subtraction Of Matrix (with only one matrix):");
-        mtrx.Matrix_Subtraction(arr1) ;
+        System.out.println("\n A - B (Two-parameter method):");
+        System.out.print(C.subtraction(A, B));
 
-        System.out.println(" Subtraction Of Matrix (with both matrix):");
-        mtrx.Matrix_Subtraction(arr1, arr2) ;
+        System.out.println("\n Transpose of A:");
+        System.out.print(A.transpose());
 
-        System.out.println(" Multiplication Of Matrix (with only one matrix):");
-        mtrx.Matrix_Multiplication(arr1) ;
+        // Multiplication
+        System.out.println("\n A * B:");
+        if (columns == rows) 
+        {
+            System.out.println("Using single-parameter method:");
+            System.out.print(A.multiplication(B));
+            
+            System.out.println("Using two-parameter method:");
+            System.out.print(C.multiplication(A, B));
+        } 
+        else 
+        {
+            System.out.println("   [!] Multiplication not possible for these dimensions.\n");
+        }
 
-        System.out.println(" Multiplication Of Matrix (with both matrix):");
-        mtrx.Matrix_Multiplication(arr1, arr2) ;
+        // Inverse
+        if (rows == 2 && columns == 2) 
+        {
+            System.out.println("\n Inverse of A:");
+            Matrix inverse = A.inverse();
+            if (inverse != null) 
+            {
+                System.out.print(inverse);
+            }
+        }
 
-
+        System.out.println("=========================");
+        scanner.close();
     }
 }

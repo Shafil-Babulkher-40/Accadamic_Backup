@@ -22,6 +22,8 @@ void insert_dcll(struct node **head, int val)
 		*head = new_node ;
 		new_node -> next = new_node ;
 		new_node -> prev = new_node ;
+
+		printf("\n New Node Inserted ");
 	}
 	else
 	{
@@ -43,6 +45,8 @@ void insert_dcll(struct node **head, int val)
 			curr -> prev = new_node ;
 			new_node -> prev = pre ;
 			*head = new_node ;
+
+			printf("\n New Node Inserted ");
 		}
 		else
 		{
@@ -50,6 +54,8 @@ void insert_dcll(struct node **head, int val)
 			new_node -> next = curr ;
 			curr -> prev = new_node ;
 			new_node -> prev = pre ;
+
+			printf("\n New Node Inserted ");
 		}
 	}
 }
@@ -76,7 +82,7 @@ void delete_dcll(struct node **head, int val)
 			if(curr == *head)
 			{
 				found = 0;
-				printf("\n element not found");
+				printf("\n Element Not Found");
 				break;
 			}
 		}
@@ -89,6 +95,8 @@ void delete_dcll(struct node **head, int val)
 				{
 					*head = NULL ;
 					free(curr);
+
+					printf("\n Node %d Deleted ", val);
 				}
 				else
 				{
@@ -98,6 +106,8 @@ void delete_dcll(struct node **head, int val)
 					curr -> next -> prev = pre ;
 					*head = curr -> next ;
 					free(curr);
+
+					printf("\n Node %d Deleted ", val);
 				}
 			}
 			else
@@ -105,6 +115,8 @@ void delete_dcll(struct node **head, int val)
 				pre -> next = curr -> next;
 				curr -> next -> prev = pre ;
 				free(curr);
+
+				printf("\n Node %d Deleted ", val);
 			}
 		}
 	}
@@ -117,7 +129,7 @@ void display_dcll(struct node **head)
 
 	if(curr == NULL)
 	{
-		printf(" List Empty");
+		printf(" List Empty ..........");
 	}
 	else
 	{
@@ -128,7 +140,7 @@ void display_dcll(struct node **head)
 			curr = curr -> next ;
 		}
 		printf("\t %d", curr -> data);
-		printf("\n End Of List ");
+		printf("\t End Of List ......");
 	}
 }
 
