@@ -58,7 +58,7 @@ void insert(struct node **root, int val)
 void search(struct node **root, int val)
 {
 	struct node *curr ;
-	int found ;
+	int found = 0;
 
 	curr = *root;
 
