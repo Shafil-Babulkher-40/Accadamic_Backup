@@ -1,13 +1,13 @@
 import java.util.*;
 
-class Circle
+class Circle_I
 {
     private int x;
     private int y;
 
     private double r;
 
-    public Circle()
+    public Circle_I()
     {
         this.x = 10;
         this.y = 10;
@@ -16,7 +16,7 @@ class Circle
         System.out.println("\n Default Constructor Called ");
     }
 
-    public Circle(int a, int b, double c)
+    public Circle_I(int a, int b, double c)
     {
         this.x = a;
         this.y = b;
@@ -46,7 +46,7 @@ class Clac_Circle
     {
         Scanner sc = new Scanner(System.in);
 
-        Circle d_con = new Circle();
+        Circle_I d_con = new Circle_I();
 
         System.out.println("\n Area Of Circle With Default Constructor = " + d_con.area());
 
@@ -63,7 +63,7 @@ class Clac_Circle
         System.out.print("\n Enter Radius Of Circle = ");
         double r = sc.nextDouble();
 
-        Circle p_con = new Circle(x, y, r);
+        Circle_I p_con = new Circle_I(x, y, r);
         
         System.out.println("\n Area Of Circle With Parameterized Constructor = " + p_con.area());
 
