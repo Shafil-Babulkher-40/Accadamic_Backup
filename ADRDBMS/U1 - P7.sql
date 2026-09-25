@@ -111,14 +111,14 @@ INSERT INTO ETEST_DETAILS (A_ID, ET_ID, ETC_ID, ETEST_DATE, SCORE) VALUES
 ('A1007', 205, 309, '2011-11-11', 58),
 ('A1011', 206, 309, '2011-11-12', 91);
 
--- Display the test center details where no tests will be conducted. 
+-- Q1. Display the test center details where no tests will be conducted. 
 
 SELECT * 
 FROM etest_centre 
 WHERE ETC_ID NOT IN 
 (SELECT ETC_ID FROM etest_details GROUP BY ETC_ID) ;
 
--- Display the details about applicants who have the same score as that of “Jaydev” in “Oracle Fundamentals”.
+-- Q2. Display the details about applicants who have the same score as that of “Jaydev” in “Oracle Fundamentals”.
 
 SELECT APP.*, ET.ET_NAME,ETD.SCORE
 FROM applicant AS APP, etest_details AS ETD, entrance_test AS ET 
@@ -127,7 +127,7 @@ ET.ET_ID = ETD.ET_ID AND
 ET.ET_NAME = 'Oracle Fundamentals' AND ETD.SCORE = (SELECT ETD.SCORE FROM applicant AS APP, etest_details AS ETD WHERE ETD.A_ID = APP.A_ID AND APP.A_NAME = 'Jaydev')
 ORDER BY APP.A_ID ASC ;
 
--- Display the details of applicants who have appeared for all the tests. 
+-- Q3. Display the details of applicants who have appeared for all the tests. 
 
 SELECT applicant.*
 FROM applicant, etest_details
@@ -136,7 +136,7 @@ GROUP BY applicant.A_ID
 HAVING COUNT(etest_details.ET_ID) = (SELECT COUNT(*) FROM entrance_test)
 ORDER BY applicant.A_ID ASC;
 
--- Display those tests where no applicant has failed.
+-- Q4. Display those tests where no applicant has failed.
 
 SELECT entrance_test.*, MIN(etest_details.SCORE) AS MIN_SCORE, MAX(etest_details.SCORE) AS MAX_SCORE
 FROM entrance_test, etest_details 
@@ -144,13 +144,36 @@ WHERE entrance_test.ET_ID = etest_details.ET_ID
 AND entrance_test.CUT_SCORE <= etest_details.SCORE
 GROUP BY entrance_test.ET_ID;
 
--- Display details of entrance test centers which had full attendance between 1stNovember and 15 November 2011. 
+-- Q5. Display details of entrance test centers which had full attendance between 1stNovember and 15 November 2011. 
 
-SELECT etest_centre.*
-FROM etest_centre, etest_details
-WHERE etest_centre.ETC_ID = etest_details.ETC_ID
-  AND YEAR(etest_details.ETEST_DATE) = 2011
-  AND MONTH(etest_details.ETEST_DATE) = 11
-  AND DAY(etest_details.ETEST_DATE) BETWEEN 1 AND 15
-GROUP BY etest_centre.ETC_ID
-HAVING COUNT(etest_details.A_ID) = etest_centre.CAPACITY;
+SELECT COUNT(etest_details.A_ID) AS APPEAR, etest_centre.CAPACITY
+FROM etest_details, etest_centre
+WHERE etest_details.ETC_ID = etest_centre.ETC_ID 
+AND MONTH(etest_details.ETEST_DATE) = '11'
+AND DAY(etest_details.ETEST_DATE) BETWEEN '1' AND '15'
+GROUP BY etest_centre.ETC_ID, etest_details.ETEST_DATE
+HAVING COUNT(etest_details.A_ID) = etest_centre.CAPACITY ;
+
+-- Q6. Display the details of those applicants who have scored more than the cut-off score in the tests they have appeared in. 
+
+SELECT applicant.A_ID, applicant.A_NAME, entrance_test.ET_NAME, entrance_test.CUT_SCORE, etest_details.SCORE 
+FROM applicant, entrance_test, etest_details 
+WHERE etest_details.A_ID = applicant.A_ID 
+AND etest_details.ET_ID = entrance_test.ET_ID
+AND etest_details.SCORE > entrance_test.CUT_SCORE
+ORDER BY applicant.A_ID;
+
+-- Q7. Display the average and the maximum score, test wise of the tests conducted at Mumbai.
+
+SELECT entrance_test.ET_NAME, AVG(etest_details.SCORE) AS `AVERAGE SCORE`, MAX(etest_details.SCORE) AS `MAXIMUM SCORE`
+FROM etest_details,etest_centre,entrance_test
+WHERE etest_centre.LOCATION = 'MUMBAI'
+AND etest_details.ET_ID = entrance_test.ET_ID 
+GROUP BY entrance_test.ET_ID;
+
+-- Q8. Display the number of applicants who have appeared for each test, test center wise.
+
+SELECT etest_centre.LOCATION, entrance_test.ET_NAME, COUNT(DISTINCT etest_details.A_ID)
+FROM etest_details, etest_centre, entrance_test
+GROUP BY etest_details.ETC_ID,etest_details.ET_ID
+ORDER BY etest_centre.LOCATION ASC; 

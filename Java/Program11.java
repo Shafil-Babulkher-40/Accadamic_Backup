@@ -110,7 +110,7 @@ class Program11
         System.out.print("\n\n Enter Your Choice = ");
         int ch = sc.nextInt() ;
 
-        Rectangel_I rec = new Rectangel_I(); 
+        Rectangel_I rec = new Rectangel_I();                                   
 
         switch (ch) 
         {
