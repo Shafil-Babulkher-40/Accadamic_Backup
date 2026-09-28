@@ -19,7 +19,7 @@ CREATE TABLE ETEST_CENTRE (
     ETC_ID INT PRIMARY KEY,
     LOCATION VARCHAR(20) NOT NULL,
     INCHARGE VARCHAR(20) NOT NULL,
-	CAPACITY INT NOT NULL CHECK(CAPACITY > 100)
+	CAPACITY INT NOT NULL 
 );
 
 CREATE TABLE ETEST_DETAILS (
@@ -32,27 +32,32 @@ CREATE TABLE ETEST_DETAILS (
     FOREIGN KEY (ET_ID) REFERENCES ENTRANCE_TEST(ET_ID),
     FOREIGN KEY (ETC_ID) REFERENCES ETEST_CENTRE(ETC_ID)
 );
-
-ALTER TABLE ETEST_DETAILS DROP FOREIGN KEY ETEST_DETAILS_ibfk_1; 
++
+ALTER TABLE ETEST_DETAILS DROP FOREIGN KEY ETEST_DETAILS_ibfk_4; 
 ALTER TABLE APPLICANT MODIFY A_ID VARCHAR(10);
 ALTER TABLE ETEST_DETAILS MODIFY A_ID VARCHAR(10);
-ALTER TABLE ETEST_DETAILS ADD FOREIGN KEY (A_ID) REFERENCES APPLICANT(A_ID);
+UPDATE APPLICANT SET A_ID = CONCAT('A',A_ID) ;
+UPDATE ETEST_DETAILS SET A_ID = CONCAT('A',A_ID) ;
+ALTER TABLE etest_details ADD CONSTRAINT etest_details.ETEST_DATE CHECK(weekofday(etest_details.ETEST_DATE) != 1)
+ALTER TABLE ETEST_DETAILS ADD FOREIGN KEY (A_ID) REFERENCES APPLICANT(A_ID);ALTER TABLE etest_details ADD CONSTRAINT CHECK(DAYOFWEEK(etest_details.ETEST_DATE) != 1) ;
+
+
 
 -- INSERT INTO APPLICANT
 
 INSERT INTO APPLICANT (A_ID, A_NAME, A_ADDR, A_BIRTH_DATE) VALUES
-('A1001', 'Jaydev', '12 Park Street, Mumbai', '1998-05-14'),
-('A1002', 'Aarav', '45 MG Road, Bangalore', '1999-01-22'),
-('A1003', 'Ananya', '89 GC Avenue, Kolkata', '1997-11-03'),
-('A1004', 'Vihaan', '12 North Ave, Delhi', '2000-03-19'),
-('A1005', 'Diya', '56 Hill Road, Mumbai', '1998-08-30'),
-('A1006', 'Aditya', '78 Ring Road, Pune', '1999-07-11'),
-('A1007', 'Ishaan', '34 Civil Lines, Jaipur', '1997-04-25'),
-('A1008', 'Meera', '90 Lake Road, Kolkata', '2000-12-05'),
-('A1009', 'Rohan', '23 Main St, Mumbai', '1998-09-17'),
-('A1010', 'Sanya', '67 Park Lane, Chennai', '1999-02-14'),
-('A1011', 'Kavya', '11 Brigade Rd, Bangalore', '1997-06-21'),
-('A1012', 'Kabir', '88 Ridge Rd, Delhi', '2000-10-10');
+(1001, 'Jaydev', '12 Park Street, Mumbai', '1998-05-14'),
+(1002, 'Aarav', '45 MG Road, Bangalore', '1999-01-22'),
+(1003, 'Ananya', '89 GC Avenue, Kolkata', '1997-11-03'),
+(1004, 'Vihaan', '12 North Ave, Delhi', '2000-03-19'),
+(1005, 'Diya', '56 Hill Road, Mumbai', '1998-08-30'),
+(1006, 'Aditya', '78 Ring Road, Pune', '1999-07-11'),
+(1007, 'Ishaan', '34 Civil Lines, Jaipur', '1997-04-25'),
+(1008, 'Meera', '90 Lake Road, Kolkata', '2000-12-05'),
+(1009, 'Rohan', '23 Main St, Mumbai', '1998-09-17'),
+(1010, 'Sanya', '67 Park Lane, Chennai', '1999-02-14'),
+(1011, 'Kavya', '11 Brigade Rd, Bangalore', '1997-06-21'),
+(1012, 'Kabir', '88 Ridge Rd, Delhi', '2000-10-10');
 
 -- INSERT INTO ENTRANCE_TEST
 
@@ -85,31 +90,31 @@ INSERT INTO ETEST_CENTRE (ETC_ID, LOCATION, INCHARGE, CAPACITY) VALUES
 -- INSERT INTO ETEST_DETAILS
 
 INSERT INTO ETEST_DETAILS (A_ID, ET_ID, ETC_ID, ETEST_DATE, SCORE) VALUES
-('A1001', 201, 301, '2011-11-02', 85),
-('A1005', 201, 301, '2011-11-03', 85),
-('A1009', 201, 302, '2011-11-04', 85),
-('A1002', 201, 301, '2011-11-01', 75),
-('A1002', 202, 302, '2011-11-02', 80),
-('A1002', 203, 303, '2011-11-03', 90),
-('A1002', 204, 304, '2011-11-04', 65),
-('A1002', 205, 305, '2011-11-05', 70),
-('A1002', 206, 306, '2011-11-06', 85),
-('A1002', 207, 307, '2011-11-07', 88),
-('A1002', 208, 308, '2011-11-08', 92),
-('A1002', 209, 309, '2011-11-09', 78),
-('A1002', 210, 301, '2011-11-10', 82),
-('A1003', 203, 302, '2011-11-05', 60),
-('A1004', 203, 303, '2011-11-06', 72),
-('A1006', 203, 304, '2011-11-07', 50),
-('A1007', 202, 301, '2011-11-08', 45),
-('A1008', 204, 302, '2011-11-09', 95),
-('A1010', 205, 301, '2011-11-10', 30),
-('A1003', 201, 309, '2011-11-02', 68),
-('A1004', 201, 309, '2011-11-03', 74),
-('A1005', 202, 309, '2011-11-04', 88),
-('A1006', 202, 309, '2011-11-05', 62),
-('A1007', 205, 309, '2011-11-11', 58),
-('A1011', 206, 309, '2011-11-12', 91);
+(1001, 201, 301, '2011-11-02', 85),
+(1005, 201, 301, '2011-11-03', 85),
+(1009, 201, 302, '2011-11-04', 85),
+(1002, 201, 301, '2011-11-01', 75),
+(1002, 202, 302, '2011-11-02', 80),
+(1002, 203, 303, '2011-11-03', 90),
+(1002, 204, 304, '2011-11-04', 65),
+(1002, 205, 305, '2011-11-05', 70),
+(1002, 206, 306, '2011-11-06', 85),
+(1002, 207, 307, '2011-11-07', 88),
+(1002, 208, 308, '2011-11-08', 92),
+(1002, 209, 309, '2011-11-09', 78),
+(1002, 210, 301, '2011-11-10', 82),
+(1003, 203, 302, '2011-11-05', 60),
+(1004, 203, 303, '2011-11-06', 72),
+(1006, 203, 304, '2011-11-07', 50),
+(1007, 202, 301, '2011-11-08', 45),
+(1008, 204, 302, '2011-11-09', 95),
+(1010, 205, 301, '2011-11-10', 30),
+(1003, 201, 309, '2011-11-02', 68),
+(1004, 201, 309, '2011-11-03', 74),
+(1005, 202, 309, '2011-11-04', 88),
+(1006, 202, 309, '2011-11-05', 62),
+(1007, 205, 309, '2011-11-11', 58),
+(1011, 206, 309, '2011-11-12', 91);
 
 -- Q1. Display the test center details where no tests will be conducted. 
 
@@ -146,7 +151,7 @@ GROUP BY entrance_test.ET_ID;
 
 -- Q5. Display details of entrance test centers which had full attendance between 1stNovember and 15 November 2011. 
 
-SELECT COUNT(etest_details.A_ID) AS APPEAR, etest_centre.CAPACITY
+SELECT etest_centre.*, COUNT(etest_details.A_ID) AS APPEAR
 FROM etest_details, etest_centre
 WHERE etest_details.ETC_ID = etest_centre.ETC_ID 
 AND MONTH(etest_details.ETEST_DATE) = '11'
@@ -165,7 +170,7 @@ ORDER BY applicant.A_ID;
 
 -- Q7. Display the average and the maximum score, test wise of the tests conducted at Mumbai.
 
-SELECT entrance_test.ET_NAME, AVG(etest_details.SCORE) AS `AVERAGE SCORE`, MAX(etest_details.SCORE) AS `MAXIMUM SCORE`
+SELECT entrance_test.ET_NAME, AVG(etest_details.SCORE) AS `AVERAGE SCORE`, MAX(etest_details.SCORE) AS `MAXIMUM SCORE`, etest_centre.LOCATION
 FROM etest_details,etest_centre,entrance_test
 WHERE etest_centre.LOCATION = 'MUMBAI'
 AND etest_details.ET_ID = entrance_test.ET_ID 
@@ -173,7 +178,9 @@ GROUP BY entrance_test.ET_ID;
 
 -- Q8. Display the number of applicants who have appeared for each test, test center wise.
 
-SELECT etest_centre.LOCATION, entrance_test.ET_NAME, COUNT(DISTINCT etest_details.A_ID)
-FROM etest_details, etest_centre, entrance_test
-GROUP BY etest_details.ETC_ID,etest_details.ET_ID
-ORDER BY etest_centre.LOCATION ASC; 
+SELECT etest_centre.LOCATION, entrance_test.ET_NAME, COUNT(etest_details.A_ID) AS `N0_OF_STUDENTS`
+FROM etest_details
+JOIN entrance_test ON etest_details.ET_ID = entrance_test.ET_ID
+JOIN etest_centre ON etest_centre.ETC_ID = etest_details.ETC_ID
+GROUP BY entrance_test.ET_NAME, etest_centre.LOCATION
+ORDER BY etest_centre.LOCATION ASC;
