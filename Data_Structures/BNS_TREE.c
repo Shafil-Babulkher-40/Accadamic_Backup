@@ -58,7 +58,7 @@ void insert(struct node **root, int val)
 void search(struct node **root, int val)
 {
 	struct node *curr ;
-	int found = 0;
+	int found ;
 
 	curr = *root;
 
@@ -110,6 +110,34 @@ void in_order_traverse(struct node **root)
 	}
 }
 
+void pre_order_traverse(struct node **root)
+{
+	struct node *curr ;
+
+	curr = *root;
+
+	if(curr != NULL)
+	{
+		printf("\t [%d]", curr->data);
+		pre_order_traverse(&curr->left);
+		pre_order_traverse(&curr->right);
+	}
+}
+
+void post_order_traverse(struct node **root)
+{
+	struct node *curr ;
+
+	curr = *root;
+
+	if(curr != NULL)
+	{
+		post_order_traverse(&curr->left);
+		post_order_traverse(&curr->right);
+		printf("\t [%d]", curr->data);
+	}
+}
+
 void main()
 {
 	int choice, val;
@@ -124,7 +152,9 @@ void main()
 		printf("\n -- 1. Insert ");
 		printf("\n -- 2. Search ");
 		printf("\n -- 3. InOrder Traverse ");
-		printf("\n -- 4. Exit ");
+		printf("\n -- 4. PreOrder Traverse ");
+		printf("\n -- 5. PostOrder Traverse ");
+		printf("\n -- 6. Exit ");
 		printf("\n ------------------------------- \n");
 
 		printf("\n Enter Your Operation = ");
@@ -155,6 +185,18 @@ void main()
 				break;
 			}
 			case 4:
+			{
+				printf("\n Pre Order Traverse = ");
+				pre_order_traverse(&root);
+				break;
+			}
+			case 5:
+			{
+				printf("\n Post Order Traverse = ");
+				post_order_traverse(&root);
+				break;
+			}
+			case 6:
 			{
 				exit(0);
 			}
