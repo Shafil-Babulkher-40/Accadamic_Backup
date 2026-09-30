@@ -59,7 +59,6 @@ void delete(struct node **root, int val)
 {
 	struct node *curr, *pre ;
 	char der = NULL ;
-	int temp ;
 
 	curr = *root ;
 	pre = NULL ;
@@ -106,18 +105,28 @@ void delete(struct node **root, int val)
 		// case 3 = parent has both cildren
 		else if(curr -> left != NULL && curr -> right != NULL)
 		{
-			pre = curr -> right ;
+			struct node *succ_parent = curr ;
+			struct node *succ = curr -> right ;
 
-			while(pre -> left != NULL)
+			while(succ -> left != NULL)
 			{
-				pre = pre -> left ;
+				succ_parent = succ ;
+				succ = succ -> left ;
 			}
 
-			temp = curr -> data ;
-			curr -> data = pre -> data ;
-			pre -> data = temp ;
+			curr -> data = succ -> data ;
 
-			delete(&root, val);
+			if(succ_parent != curr)
+			{
+				succ_parent -> left = succ -> right ;
+			}
+			else
+			{
+				succ_parent -> right = succ -> right ;
+			}
+
+			free(succ);
+			printf("\n [%d] Node Deleted ", val);
 		}
 		// case 2 = parent has only one child
 		else
