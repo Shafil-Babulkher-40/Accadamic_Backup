@@ -1,4 +1,4 @@
-class UserDefineException
+class UserDefineException 
 {
     void checkVal(int val) throws NegativeValueException
     {

@@ -10,14 +10,14 @@ class OddThread extends Thread
     {
         try 
         {
-
-            while(odd <= 10)
+            while(odd <= 100)
             {
+                
+                Thread.sleep(500);
+
                 if(odd % 2 != 0)
                 {
-                    System.out.println("\n Odd Number = " + odd);
-                    Thread.sleep(500);
-            
+                    System.out.println("\n Odd Number = " + odd);            
                 }
                 odd++ ;
             }
@@ -37,15 +37,14 @@ class PrimeTread implements Runnable
     {
         try 
         {
-            while (value <= 50) 
+            while (value <= 100) 
             {
-                Thread.sleep(500);
+                Thread.sleep(1000);
 
                 if (value > 1) 
                 {
                     boolean isPrime = true;
 
-                    // Check divisibility from 2 up to value / 2
                     for (int i = 2; i <= value / 2; i++) 
                     {
                         if (value % i == 0) 
