@@ -4,10 +4,9 @@ class UserDefineException
     {
         if(val < 0)    
         {
-            throw new NegativeValueException("\n Value Is Negative !! ") ;
+            throw new NegativeValueException("\n ["+ val +"] Is Negative !! ") ;
         }
-        System.out.println("\n Value Is Valid = " + val);
-        
+        System.out.println("\n ["+ val +"] Is Positive = " + val);
     }
 }
 
@@ -24,19 +23,43 @@ class Program12
     public static void main(String[] args)
     {
         UserDefineException ude = new UserDefineException() ;
-        int num = Integer.parseInt(args[0]) ;
+        int[] num = new int[args.length] ;
+        
+        for (int i = 0; i < args.length; i++) 
+        {
+            num[i] = Integer.parseInt(args[i]) ;
+        }
 
         try
         {
-            ude.checkVal(num);
+            if (args.length == 0)
+            {
+                throw new Exception("\n Please Enter A Number Through Command Line");
+            }
+            else
+            {
+                for (int i = 0; i < args.length; i++) 
+                {       
+                    ude.checkVal(num[i]);
+                }
+            }
         }
         catch(NegativeValueException nve)
         {
             System.out.println(nve.getMessage());
         }
+        catch(Exception e)
+        {
+            System.out.println(e.getMessage());
+        }
         finally
         {
-            System.out.println("\n Program Terminated......");
+            System.out.print("\n\n Array Elements :- ");
+            for (int i = 0; i < args.length; i++) 
+            {
+                System.out.print(" [" + num[i] + "] ");
+            }
+            System.out.println();
         }
     }
 }
