@@ -167,7 +167,6 @@ AFTER INSERT
 ON customer
 FOR EACH ROW
 BEGIN
-    -- Trigger body: SQL statements go here
     
     INSERT INTO customer_log(CUST_ID, CUST_NAME, LOG_DATE) 
     VALUES (NEW.CUST_ID, NEW.CUST_NAME, NOW()) ;
