@@ -1,2 +1,4 @@
- | Roll N0 | 	 | Name | 	 | Marks 1 | 	 | Marks 2 | 	 | Marks 3 |
- |	 1 |	 | said |	 |	 95 |	 |	 62 |	 |	 84 | 
+Roll N0,Name,Marks 1,Marks 2,Marks 3
+1,said,95,62,84
+2,shafil,96,95,94
+3,siddhraj,93,82,71

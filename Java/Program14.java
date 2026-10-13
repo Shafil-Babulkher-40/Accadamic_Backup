@@ -17,7 +17,7 @@ class Student_in
 
             System.out.println("\n File Created Successfully.... :)");
 
-            List<String> detailList = Arrays.asList(" | Roll N0 | \t | Name | \t | Marks 1 | \t | Marks 2 | \t | Marks 3 |") ;
+            List<String> detailList = Arrays.asList("Roll N0,Name,Marks 1,Marks 2,Marks 3 |") ;
 
             Files.write(path, detailList, StandardOpenOption.APPEND) ;
         }
@@ -95,7 +95,7 @@ class Program14
                     System.out.print("\n Enter Student's Marks M3 = ");
                     m3 = sc.nextInt() ;
 
-                    detailList = Arrays.asList(" |\t "+ Roll_N0 +" |\t | "+ St_Name +" |\t |\t "+ m1 +" |\t |\t "+ m2 +" |\t |\t "+ m3 +" | ") ;
+                    detailList = Arrays.asList("\n"+ Roll_N0 +","+ St_Name +","+ m1 +","+ m2 +","+ m3 +"") ;
 
                     st.Details(detailList);
 
