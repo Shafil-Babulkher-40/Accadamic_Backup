@@ -73,25 +73,26 @@ COMMIT;
 -- Q1. Find out those saving transactions that took place between 10th January2011 20th January 2011 have withdrawn an amount greater than Rs. 50,000. 
 
 SELECT t.*
-FROM Transaction t
-JOIN Account a ON t.ac_no = a.ac_no
-WHERE a.act_type = 'S'
-  AND t.tran_type = 'W'
-  AND t.tran_amount > 50000
-  AND t.trans_date BETWEEN TO_DATE('10-JAN-2011', 'DD-MON-YYYY') 
-                       AND TO_DATE('20-JAN-2011 23:59:59', 'DD-MON-YYYY HH24:MI:SS');
+FROM TRANSACTION t, ACCOUNT a
+WHERE a.ac_n0 = t.ac_n0
+AND a.act_type = 'S'
+AND t.trans_type = 'W'
+AND t.trans_amount > 50000
+AND EXTRACT(year from t.trans_date) = 2011
+AND EXTRACT(month from t.trans_date) = 1
+AND EXTRACT(day from t.trans_date) BETWEEN 10 and 20 ;
+
 
 -- Q2. Create a Sequence that can be used to enter new account number into the account Table.
 CREATE SEQUENCE seq_ac_no
-    START WITH 1001
+    START WITH 1051
     INCREMENT BY 1
-    NOCACHE
-    NOCYCLE;
+    NOCACHE;
 
 -- Add a new record into the Account table using the created sequence. 
 
-INSERT INTO Account (ac_no, ac_name, act_type)
-VALUES (seq_ac_no.NEXTVAL, 'Amit Sharma', 'S');
+INSERT INTO Account (ac_n0, ac_name, act_type)
+VALUES (seq_ac_no.NEXTVAL, 'shafil babulkher', 'S');
 
 COMMIT;
 
@@ -113,10 +114,16 @@ BEGIN
 END;
 /
 
--- 2. Create a package for the following : Create a function to return the current balance for a given account number. 
+SELECT trigger_name, status
+FROM user_triggers
+WHERE trigger_name = 'TRG_ACCOUNT_TIME_CHECK';
+
+-- 2. Create a package for the following : 
+
+-- 2.1 Create a function to return the current balance for a given account number. 
 
 CREATE OR REPLACE PACKAGE pkg_account_mgmt AS
-    FUNCTION get_current_balance(p_ac_no IN Account.ac_no%TYPE) 
+    FUNCTION get_current_balance(p_ac_no IN Account.ac_n0%TYPE) 
     RETURN NUMBER;
 END pkg_account_mgmt;
 /
@@ -124,7 +131,7 @@ END pkg_account_mgmt;
 
 CREATE OR REPLACE PACKAGE BODY pkg_account_mgmt AS
 
-    FUNCTION get_current_balance(p_ac_no IN Account.ac_no%TYPE) 
+    FUNCTION get_current_balance(p_ac_no IN Account.ac_n0%TYPE) 
     RETURN NUMBER IS
         v_balance NUMBER(12,2);
     BEGIN
@@ -134,7 +141,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_account_mgmt AS
         FROM (
             SELECT balance 
             FROM Transaction 
-            WHERE ac_no = p_ac_no 
+            WHERE ac_n0 = p_ac_no 
             ORDER BY trans_date DESC, trans_id DESC
         )
         WHERE ROWNUM = 1;
