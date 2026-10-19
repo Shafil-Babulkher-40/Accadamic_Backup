@@ -2,15 +2,12 @@
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
-import java.nio.Buffer;
-import java.util.Scanner;
 
 class Program15
 {
     public static void main(String[] args)
     {
         File fl = new File("JavaFiles\\Student.txt") ;
-        Scanner sc = new Scanner(System.in) ;
         
         int Roll_N0, M1, M2, M3 ;
         String Name ;

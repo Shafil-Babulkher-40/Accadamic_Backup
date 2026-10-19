@@ -72,15 +72,23 @@ class StackDemo
         switch(st_size)
         {
             case 1 :
+            {
                 stck.Stack();
                 break ;
+            }
+
             case 2 :
+            {
                 System.out.print("\n Enter Stack Size = ");
                 st_size = sc.nextInt();
                 stck.Stack(st_size);
                 break ;
+            }
+
             default :
+            {
                 System.out.println(" Invalid Choice");
+            }
         }
 
         int choice, val ;
