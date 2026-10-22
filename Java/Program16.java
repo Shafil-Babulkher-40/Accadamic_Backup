@@ -1,59 +1,40 @@
-import java.util.Scanner;
+import org.gvp.dcs.ds.Queue;
 import org.gvp.dcs.ds.Stack;
+import org.gvp.dcs.shapes.Cube;
+import org.gvp.dcs.shapes.Sphere;
 
-class Program16
+public class Program16 
 {
-    public static void main(String[] args)
+    public static void main(String[] args) 
     {
-        Scanner sc = new Scanner(System.in);
+        System.out.println("\n === Stack Demonstration ===");
+        Stack stack = new Stack(3);
+        stack.push(10);
+        stack.push(20);
+        stack.push(30);
+        System.out.println(" Top element (peek): " + stack.peek());
+        System.out.println(" Popped element: " + stack.pop());
+        System.out.println(" Top element after pop: " + stack.peek());
 
-        int ch_pckg = 1 ;
+        System.out.println("\n === Queue Demonstration ===");
+        Queue queue = new Queue(3);
+        queue.enqueue(100);
+        queue.enqueue(200);
+        queue.enqueue(300);
+        System.out.println(" Front element (peek): " + queue.peek());
+        System.out.println(" Dequeued element: " + queue.dequeue());
+        System.out.println(" Front element after dequeue: " + queue.peek());
 
-        while (ch_pckg != 5) 
-        { 
-            System.out.println("\n ---------- Choose Package ---------- ");
-            System.out.println("\n 1. Stack");
-            System.out.println("\n 2. Queue");
-            System.out.println("\n 3. Sphere");
-            System.out.println("\n 4. Cube");
-            System.out.println("\n 5. Exit");
-            System.out.println("\n -------------------------------------- ");
+        System.out.println("\n === Sphere Demonstration ===");
+        Sphere sphere = new Sphere(5.0);
+        System.out.println(" Sphere Radius: 5.0");
+        System.out.printf(" Sphere Volume: %.2f\n", sphere.volume());
+        System.out.printf(" Sphere Surface Area: %.2f\n", sphere.surfaceArea());
 
-            System.out.print("\n\n Enter Your Choice = ");
-            ch_pckg = sc.nextInt() ;
-
-            switch (ch_pckg) 
-            {
-                case 1:
-                {
-                    Stack stck = new Stack();
-                    stck.Stack();
-
-                    stck.push(2);
-                    stck.push(4);
-                    stck.push(6);
-                    stck.push(8);
-                    stck.push(10);
-                    stck.pop();
-                    stck.traverse();
-                    stck.push(12);
-                    stck.traverse();
-
-                    break;
-                }
-
-                case 5:
-                {
-                    System.exit(ch_pckg);
-                }
-
-                default:
-                {
-                    throw new AssertionError();
-                }
-            }
-
-            
-        }
+        System.out.println("\n === Cube Demonstration ===");
+        Cube cube = new Cube(4.0);
+        System.out.println(" Cube Side: 4.0");
+        System.out.printf(" Cube Volume: %.2f\n", cube.volume());
+        System.out.printf(" Cube Surface Area: %.2f\n", cube.calculateSurfaceArea());
     }
 }
