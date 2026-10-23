@@ -65,6 +65,56 @@ VALUES ('E10010', 'Pooja Iyer', 'D108', '67 Anna Salai, Chennai', TO_DATE('1995-
 
 COMMIT;
 
+-- changed data
+
+-- Insert Department 
+
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D101', 'Software Engineering');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D102', 'Human Resources');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D103', 'Product Management');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D104', 'Corporate Finance');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D105', 'Digital Marketing');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D106', 'Quality Assurance');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D107', 'Supply Chain & Logistics');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D108', 'Legal & Compliance');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D109', 'Customer Success');
+INSERT INTO Department_master (Dept_Code, Dept_Name) VALUES ('D110', 'Business Development');
+
+SELECT * FROM department_master;
+TRUNCATE TABLE department_master;
+
+-- Insert Employee 
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1001', 'Kavya Kapoor', 'D103', '88 Connaught Place, Delhi', TO_DATE('1991-04-18', 'YYYY-MM-DD'), 58000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1002', 'Aditya Verma', 'D101', '14 Indiranagar, Bengaluru', TO_DATE('1989-10-05', 'YYYY-MM-DD'), 72000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1003', 'Meera Deshmukh', 'D105', '52 Marine Drive, Mumbai', TO_DATE('1993-02-14', 'YYYY-MM-DD'), 51000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1004', 'Siddharth Rao', 'D101', '29 Gachibowli, Hyderabad', TO_DATE('1987-08-30', 'YYYY-MM-DD'), 65000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1005', 'Riya Sen', 'D102', '73 Salt Lake, Kolkata', TO_DATE('1994-11-12', 'YYYY-MM-DD'), 46000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1006', 'Tanya Pillai', 'D104', '9 Navigation Road, Kochi', TO_DATE('1986-06-21', 'YYYY-MM-DD'), 69000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1007', 'Devansh Bansal', 'D107', '41 CG Road, Ahmedabad', TO_DATE('1992-01-28', 'YYYY-MM-DD'), 44000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1008', 'Ishaan Saxena', 'D106', '18 Viman Nagar, Pune', TO_DATE('1995-09-09', 'YYYY-MM-DD'), 61000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1009', 'Anushka Nambiar', 'D108', '64 OMR, Chennai', TO_DATE('1990-07-03', 'YYYY-MM-DD'), 53000.00);
+
+INSERT INTO Employee_master (EmpCode, Emp_Name, Dept_Id, Emp_Address, DOB, Basic_Salary) 
+VALUES ('E1010', 'Manav Bhatia', 'D109', '11 Malviya Nagar, Jaipur', TO_DATE('1988-12-15', 'YYYY-MM-DD'), 39500.00);
+
 -- Create View containing Employee details along with Department Name
 
 CREATE OR REPLACE VIEW EMP_DEPT_BASIC_VW AS

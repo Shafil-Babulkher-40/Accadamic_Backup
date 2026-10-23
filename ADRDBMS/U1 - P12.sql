@@ -68,6 +68,41 @@ INSERT INTO Issue VALUES (1010, 10, 104, 'I', SYSDATE - 1, SYSDATE + 14);
 
 COMMIT;
 
+-- changed data
+
+-- A. Insert Books
+
+INSERT INTO Book_catalog VALUES (101, 'Introduction to Algorithms', 'MIT Press', 'Computer Science', 2009, 4);
+INSERT INTO Book_catalog VALUES (102, 'Design Patterns', 'Addison-Wesley', 'Software Engineering', 1994, 2);
+INSERT INTO Book_catalog VALUES (103, 'Database System Concepts', 'McGraw-Hill', 'Computer Science', 2019, 5);
+INSERT INTO Book_catalog VALUES (104, 'The Pragmatic Programmer', 'Addison-Wesley', 'Software Engineering', 2019, 3);
+INSERT INTO Book_catalog VALUES (105, 'Clean Code', 'Prentice Hall', 'Software Engineering', 2008, 3);
+
+-- B. Insert Members
+
+INSERT INTO Member VALUES (1, 'Liam Vance', SYSDATE - 15);
+INSERT INTO Member VALUES (2, 'Sophia Martinez', SYSDATE - 30);
+INSERT INTO Member VALUES (3, 'Ethan Hawke', SYSDATE - 50);
+INSERT INTO Member VALUES (4, 'Maya Lin', SYSDATE - 65);
+INSERT INTO Member VALUES (5, 'Noah Miller', SYSDATE - 90);
+INSERT INTO Member VALUES (6, 'Olivia Chen', SYSDATE - 110);
+INSERT INTO Member VALUES (7, 'Lucas Scott', SYSDATE - 180);
+INSERT INTO Member VALUES (8, 'Ava Gardner', SYSDATE - 250);
+INSERT INTO Member VALUES (9, 'Mason Reed', SYSDATE - 380);
+INSERT INTO Member VALUES (10, 'Isla Fisher', SYSDATE - 450);
+
+-- C. Insert Issue Records
+
+INSERT INTO Issue VALUES (1001, 1, 103, 'I', SYSDATE - 25, SYSDATE - 3);
+INSERT INTO Issue VALUES (1002, 2, 105, 'I', SYSDATE - 18, SYSDATE - 1);
+INSERT INTO Issue VALUES (1003, 3, 104, 'R', SYSDATE - 40, SYSDATE - 15);
+INSERT INTO Issue VALUES (1004, 4, 101, 'I', SYSDATE - 6, SYSDATE + 8);
+INSERT INTO Issue VALUES (1005, 5, 102, 'I', SYSDATE - 3, SYSDATE + 11);
+INSERT INTO Issue VALUES (1006, 6, 103, 'R', SYSDATE - 55, SYSDATE - 25);
+INSERT INTO Issue VALUES (1007, 7, 105, 'I', SYSDATE - 12, SYSDATE + 2);
+INSERT INTO Issue VALUES (1008, 8, 104, 'I', SYSDATE - 8, SYSDATE + 6);
+INSERT INTO Issue VALUES (1009, 9, 101, 'R', SYSDATE - 70, SYSDATE - 35);
+INSERT INTO Issue VALUES (1010, 10, 102, 'I', SYSDATE - 2, SYSDATE + 13);
 
 -- Query A.1: Find book details currently issued ('I') that have crossed return date (Overdue)
 
